@@ -201,7 +201,7 @@ Once started successfully, the visualisation will be available at `http://localh
 ## Issues
 1. Length of the request line exceeds the limit of gunicorn server when `FloodAssessmentAgent` requesting `AverageSquareMetreAgent` and `PropertyValueEstimationAgent` for synchronous derivation update via HTTP GET request, e.g. `Request Line is too large (4807 &gt; 4094)`
 
-    **Workaround:** add `"--limit-request-line", "0"` (unlimited request line length) to the list of `entrypoint` of relevant agents in [docker-compose-agents.yml], see https://docs.gunicorn.org/en/stable/settings.html#limit-request-line **NOTE This should be used with caution especially in production image**
+    **Workaround:** add `"--limit-request-line", "0"` (unlimited request line length) to the list of `entrypoint` of relevant agents in [docker-compose-agents.yml], see https://gunicorn.org/reference/settings/#limit_request_line **NOTE This should be used with caution especially in production image**
 
     **Potential long-term solution:** change request for updating synchronous derivation to HTTP POST
 
